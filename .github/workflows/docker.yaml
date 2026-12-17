@@ -8,14 +8,17 @@ on:
 jobs:
   build:
     name: Pull
-    runs-on: ubuntu-latest
+    # 固定到已验证可向阿里云推送镜像的运行环境。
+    runs-on: ubuntu-24.04
     steps:
     - name: Checkout Code
       uses: actions/checkout@v4
 
     # 使用运行器原有磁盘，避免为 Docker 单独分配空间时耗尽根分区。
-    - name: Check disk space
-      run: df -hT
+    - name: Check Docker and disk space
+      run: |
+        docker info --format 'Docker {{.ServerVersion}}, storage driver {{.Driver}}'
+        df -hT
 
     - name: Sync images to Aliyun
       env:
